@@ -1,0 +1,67 @@
+/* ============ THEMES (dark) ============ */
+body.dark {
+  --bg: #0f141c;
+  --bg-elev: #171d28;
+  --bg-elev-2: #1b2330;
+  --bg-muted: #1d2633;
+  --bg-hover: #232d3d;
+  --border: #2a3445;
+  --border-strong: #3a475c;
+  --text: #edf2f8;
+  --text-muted: #a8b4c7;
+  --text-soft: #8a97ab;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.22);
+  --shadow: 0 12px 28px rgba(0,0,0,0.28);
+  --shadow-lg: 0 20px 44px rgba(0,0,0,0.34);
+}
+body.dark .topbar { background: rgba(23, 29, 40, 0.86); }
+body.dark .search-trigger { background: #1a2230; }
+body.dark .search-trigger:hover { background: #202a38; }
+body.dark .brand-mark { box-shadow: 0 8px 18px rgba(37,99,235,0.2); }
+body.dark .subject-card { background: #18202c; }
+body.dark .auth-view { background: #0f141c; }
+body.dark .auth-panel { background: rgba(23,29,40,0.92); border-color: #2a3445; }
+body.dark .orb-a { background: radial-gradient(circle at 30% 30%, rgba(37,99,235,0.35), rgba(37,99,235,0)); }
+body.dark .orb-b { background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.28), rgba(99,102,241,0)); }
+body.dark .auth-grid { background-image: linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px); }
+body.dark .data-table th { background: #1a2230; }
+body.dark .table-toolbar.secondary { background: #1a2230; }
+body.dark .table-meta-bar { background: #1a2230; }
+body.dark .data-table tbody tr:hover { background: #1c2532; }
+body.dark .input, body.dark .select { background: #151b26; }
+body.dark .btn-secondary { background: #1a2230; }
+body.dark .btn-secondary:hover { background: #232d3d; }
+body.dark .page-btn { background: #1a2230; }
+body.dark .page-btn:hover:not(:disabled):not(.active) { background: #232d3d; }
+body.dark .copy-menu { background: #171d28; }
+body.dark .modal, body.dark .drawer { background: #171d28; }
+body.dark .loading-overlay { background: rgba(15,20,28,0.72); }
+body.dark .toast { box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+body.dark mark { background: #854d0e; color: #fef3c7; }
+body.dark .status-badge.is-filled { background: rgba(22,163,74,0.15); color: #86efac; }
+body.dark .status-badge.is-empty { background: rgba(148,163,184,0.14); color: #cbd5e1; }
+body.dark .status-badge.is-zero { background: rgba(234,88,12,0.15); color: #fdba74; }
+body.dark .kpi-blue, body.dark .stat-icon.blue { background: rgba(37,99,235,0.16); color: #93c5fd; }
+body.dark .stat-icon.teal { background: rgba(13,148,136,0.16); color: #5eead4; }
+body.dark .stat-icon.violet { background: rgba(124,58,237,0.16); color: #c4b5fd; }
+body.dark .stat-icon.amber { background: rgba(217,119,6,0.16); color: #fcd34d; }
+body.dark .stat-icon.green { background: rgba(22,163,74,0.16); color: #86efac; }
+body.dark .stat-icon.rose { background: rgba(225,29,72,0.16); color: #fda4af; }
+body.dark .stat-icon.cyan { background: rgba(8,145,178,0.16); color: #67e8f9; }
+body.dark .stat-icon.slate { background: rgba(100,116,139,0.18); color: #cbd5e1; }
+body.dark .form-error { background: rgba(220,38,38,0.12); border-color: rgba(220,38,38,0.25); color: #fca5a5; }
+body.dark .logout-btn:hover { background: rgba(220,38,38,0.12); }
+body.dark .btn-danger-soft { background: rgba(220,38,38,0.12); color: #fca5a5; border-color: rgba(220,38,38,0.25); }
+body.dark .btn-danger-soft:hover { background: rgba(220,38,38,0.18); }
+body.dark .subject-icon.mini.kka { background: rgba(79,70,229,0.18); color: #a5b4fc; }
+body.dark .subject-icon.mini.inf { background: rgba(8,145,178,0.18); color: #67e8f9; }
+body.dark .subject-icon.kka { background: rgba(79,70,229,0.18); color: #a5b4fc; }
+body.dark .subject-icon.inf { background: rgba(8,145,178,0.18); color: #67e8f9; }
+body.dark .detail-avatar { background: rgba(37,99,235,0.18); color: #93c5fd; }
+body.dark .user-avatar { background: rgba(37,99,235,0.18); color: #93c5fd; }
+body.dark .nav-tooltip { background: #0b1220; }
+body.dark .nav-tooltip::before { background: #0b1220; }
+body.dark .progress-mini { background: #2a3445; }
+body.dark ::-webkit-scrollbar-thumb { background: #475569; border: 2px solid transparent; background-clip: padding-box; }
+body.dark ::-webkit-scrollbar-thumb:hover { background: #64748b; border: 2px solid transparent; background-clip: padding-box; }

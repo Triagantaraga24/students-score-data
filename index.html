@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SMA YADIKA 5 Academic Grade Management System - Dashboard nilai siswa SMA YADIKA 5">
+  <title>SMA YADIKA 5 — Academic Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tables.css?v=20261217-3">
+  <link rel="stylesheet" href="css/authentication.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="theme-light">
+  <a class="skip-link" href="#mainContent" data-i18n="a11y.skip">Lewati ke konten utama</a>
+  <div id="app" class="app" data-theme="light">
+    <!-- AUTH VIEW -->
+    <div id="authView" class="auth-view">
+      <div class="auth-bg">
+        <div class="auth-orb orb-a"></div>
+        <div class="auth-orb orb-b"></div>
+        <div class="auth-grid"></div>
+      </div>
+      <div class="auth-shell">
+        <header class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-mark-inner"><i class="fa-solid fa-school-flag" aria-hidden="true"></i></span>
+          </div>
+          <div class="brand-text">
+            <p class="brand-kicker">SMA YADIKA 5</p>
+            <h1 class="brand-title">Academic Grade Management System</h1>
+            <p class="brand-sub" data-i18n="auth.brandSub">Kelola dan pantau nilai akademik siswa secara akurat dan efisien.</p>
+          </div>
+        </header>
+
+        <main class="auth-main">
+          <!-- SUBJECT SELECTION -->
+          <section id="subjectStep" class="auth-panel" aria-labelledby="subjectHeading">
+            <div class="panel-head">
+              <p class="panel-eyebrow" data-i18n="auth.step1">Langkah 1 dari 2</p>
+              <h2 id="subjectHeading" class="panel-title" data-i18n="auth.selectSubject">Pilih Mata Pelajaran</h2>
+              <p class="panel-desc" data-i18n="auth.selectSubjectDesc">Pilih dashboard mata pelajaran yang ingin Anda akses.</p>
+            </div>
+            <div class="subject-grid">
+              <button class="subject-card" data-subject="KKA" id="cardKKA" aria-label="Koding dan Kecerdasan Artifisial">
+                <div class="subject-card-top">
+                  <div class="subject-icon kka"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+                  <span class="subject-badge">KKA</span>
+                </div>
+                <h3 class="subject-name" data-i18n="subject.kkaName">Koding dan Kecerdasan Artifisial</h3>
+                <p class="subject-desc" data-i18n="auth.kkaDesc">Dashboard akademik untuk Koding & Kecerdasan Artifisial.</p>
+                <div class="subject-meta">
+                  <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> <span data-i18n="auth.metaClasses">15 Kelas</span></span>
+                  <span><i class="fa-solid fa-calendar" aria-hidden="true"></i> 2026/2027</span>
+                </div>
+                <span class="subject-cta"><span data-i18n="auth.enter">Masuk</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </button>
+              <button class="subject-card" data-subject="INF" id="cardINF" aria-label="Informatika">
+                <div class="subject-card-top">
+                  <div class="subject-icon inf"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+                  <span class="subject-badge inf">INF</span>
+                </div>
+                <h3 class="subject-name" data-i18n="subject.infName">Informatika</h3>
+                <p class="subject-desc" data-i18n="auth.infDesc">Dashboard akademik untuk mata pelajaran Informatika.</p>
+                <div class="subject-meta">
+                  <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> <span data-i18n="auth.metaClasses">15 Kelas</span></span>
+                  <span><i class="fa-solid fa-calendar" aria-hidden="true"></i> 2026/2027</span>
+                </div>
+                <span class="subject-cta"><span data-i18n="auth.enter">Masuk</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </button>
+            </div>
+            <div class="auth-panel-foot">
+              <div class="auth-lang">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <button class="lang-pill active" data-lang="id" type="button">ID</button>
+                <button class="lang-pill" data-lang="en" type="button">EN</button>
+              </div>
+              <p class="auth-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="auth.secureNote">Akses terbatas untuk guru mata pelajaran.</span></p>
+            </div>
+          </section>
+
+          <!-- LOGIN STEP -->
+          <section id="loginStep" class="auth-panel hidden" aria-labelledby="loginHeading">
+            <button class="back-link" id="backToSubject" type="button">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="auth.back">Kembali pilih mata pelajaran</span>
+            </button>
+            <div class="panel-head">
+              <p class="panel-eyebrow" data-i18n="auth.step2">Langkah 2 dari 2</p>
+              <div class="login-subject-tag" id="loginSubjectTag">
+                <span class="subject-icon mini kka" id="loginSubjectIcon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                <div>
+                  <h2 id="loginHeading" class="panel-title login-title"><span data-i18n="auth.loginTo">Masuk ke</span> <span id="loginSubjectName">KKA</span></h2>
+                  <p class="panel-desc compact" id="loginSubjectDesc">Koding dan Kecerdasan Artifisial</p>
+                </div>
+              </div>
+            </div>
+            <form id="loginForm" class="login-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="username" data-i18n="auth.username">Username</label>
+                <div class="input-wrap">
+                  <span class="input-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                  <input type="text" id="username" name="username" class="input" autocomplete="username" required placeholder="Masukkan username" data-i18n-placeholder="auth.usernamePh">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="password" data-i18n="auth.password">Password</label>
+                <div class="input-wrap">
+                  <span class="input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                  <input type="password" id="password" name="password" class="input" autocomplete="current-password" required placeholder="Masukkan password" data-i18n-placeholder="auth.passwordPh">
+                  <button type="button" class="input-toggle" id="togglePassword" aria-label="Tampilkan password" aria-pressed="false">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div id="loginError" class="form-error" role="alert" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                <span class="btn-label"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <span data-i18n="auth.loginBtn">Masuk ke Dashboard</span></span>
+                <span class="btn-spinner" aria-hidden="true"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+              </button>
+            </form>
+            <p class="auth-disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span data-i18n="auth.disclaimer">Gunakan akun guru yang sesuai dengan mata pelajaran yang dipilih.</span></p>
+          </section>
+        </main>
+
+        <footer class="auth-footer">
+          <p>&copy; 2026 SMA YADIKA 5 &middot; <span data-i18n="auth.footer">Sistem Manajemen Nilai Akademik</span></p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi">
+        <div class="sidebar-head">
+          <div class="sidebar-brand">
+            <div class="brand-mark small" aria-hidden="true"><span class="brand-mark-inner"><i class="fa-solid fa-school-flag" aria-hidden="true"></i></span></div>
+            <div class="sidebar-brand-text">
+              <span class="sidebar-app-name">SMA YADIKA 5</span>
+              <span class="sidebar-app-sub">Academic Dashboard</span>
+            </div>
+          </div>
+          <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Ciutkan sidebar" aria-expanded="true">
+            <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="sidebar-subject" id="sidebarSubject">
+          <div class="subject-icon mini kka" id="sidebarSubjectIcon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+          <div class="sidebar-subject-text">
+            <span class="sidebar-subject-label" data-i18n="sidebar.activeSubject">Mata Pelajaran Aktif</span>
+            <span class="sidebar-subject-name" id="sidebarSubjectName">KKA</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navigasi utama">
+          <p class="nav-section-label" data-i18n="sidebar.menu">MENU</p>
+          <button class="nav-item active" data-route="dashboard">
+            <span class="nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+            <span class="nav-label" data-i18n="nav.dashboard">Dashboard</span>
+            <span class="nav-tooltip" data-i18n="nav.dashboard">Dashboard</span>
+          </button>
+          <button class="nav-item" data-route="students">
+            <span class="nav-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+            <span class="nav-label" data-i18n="nav.students">Data Siswa</span>
+            <span class="nav-tooltip" data-i18n="nav.students">Data Siswa</span>
+          </button>
+          <button class="nav-item" data-route="grades">
+            <span class="nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+            <span class="nav-label" data-i18n="nav.grades">Data Nilai</span>
+            <span class="nav-tooltip" data-i18n="nav.grades">Data Nilai</span>
+          </button>
+          <button class="nav-item" data-route="statistics">
+            <span class="nav-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+            <span class="nav-label" data-i18n="nav.statistics">Statistik Akademik</span>
+            <span class="nav-tooltip" data-i18n="nav.statistics">Statistik Akademik</span>
+          </button>
+          <button class="nav-item" data-route="settings">
+            <span class="nav-icon"><i class="fa-solid fa-gear" aria-hidden="true"></i></span>
+            <span class="nav-label" data-i18n="nav.settings">Pengaturan</span>
+            <span class="nav-tooltip" data-i18n="nav.settings">Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="sidebar-user" id="sidebarUser">
+            <div class="user-avatar" id="userAvatar"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div>
+            <div class="sidebar-user-text">
+              <span class="sidebar-user-name" id="sidebarUserName">Guru</span>
+              <span class="sidebar-user-role" data-i18n="sidebar.teacher">Guru Mata Pelajaran</span>
+            </div>
+          </div>
+          <button class="nav-item logout-btn" id="logoutBtn" type="button">
+            <span class="nav-icon"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
+            <span class="nav-label" data-i18n="nav.logout">Keluar</span>
+            <span class="nav-tooltip" data-i18n="nav.logout">Keluar</span>
+          </button>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+      <div class="main-wrap">
+        <header class="topbar" role="banner">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="breadcrumb-wrap">
+              <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-aria="nav.breadcrumb">
+                <span class="breadcrumb-root">SMA YADIKA 5</span>
+                <i class="fa-solid fa-chevron-right breadcrumb-sep" aria-hidden="true"></i>
+                <span class="breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
+              </nav>
+              <p class="topbar-context"><span id="topbarSubject">KKA</span> · <span data-i18n="topbar.academicYear">Tahun Ajaran</span> 2026/2027</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="search-trigger" id="globalSearchTrigger" type="button" aria-label="Cari siswa (Ctrl+K)">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span class="search-trigger-text" data-i18n="topbar.search">Cari siswa...</span>
+              <kbd class="kbd">Ctrl K</kbd>
+            </button>
+            <div class="topbar-actions">
+              <div class="lang-switch" aria-label="Pilih bahasa" data-i18n-aria="a11y.language">
+                <button class="icon-btn lang-btn active" data-lang="id" type="button" title="Bahasa Indonesia" aria-pressed="true">ID</button>
+                <button class="icon-btn lang-btn" data-lang="en" type="button" title="English" aria-pressed="false">EN</button>
+              </div>
+              <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+                <i class="fa-solid fa-moon" aria-hidden="true" id="themeToggleIcon"></i>
+              </button>
+              <div class="topbar-profile">
+                <div class="user-avatar small" aria-hidden="true"><i class="fa-solid fa-user-tie"></i></div>
+                <span class="topbar-profile-name" id="topbarUserName">Guru</span>
+              </div>
+              <button class="icon-btn logout-icon-btn" id="logoutBtnTop" type="button" aria-label="Keluar" title="Keluar">
+                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="content" id="mainContent" tabindex="-1">
+          <!-- DASHBOARD PAGE -->
+          <section class="page" id="page-dashboard" aria-labelledby="welcomeTitle">
+            <div class="page-header">
+              <div>
+                <p class="page-eyebrow" id="welcomeEyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> <span data-i18n="dashboard.welcomeBadge">SMA YADIKA 5 &middot; 2026/2027</span></p>
+                <h2 class="page-title" data-i18n="dashboard.welcome">Selamat Datang di Academic Dashboard</h2>
+                <p class="page-subtitle" data-i18n="dashboard.welcomeSub">Kelola dan pantau data nilai siswa SMA YADIKA 5 tahun ajaran 2026/2027.</p>
+              </div>
+              <div class="page-header-meta">
+                <div class="meta-pill"><i class="fa-solid fa-book" aria-hidden="true"></i> <span id="dashSubjectPill">KKA</span></div>
+                <div class="meta-pill muted"><i class="fa-regular fa-clock" aria-hidden="true"></i> <span id="dashAccessTime">-</span></div>
+              </div>
+            </div>
+
+            <div class="bento-grid kpi-grid" id="kpiGrid">
+              <div class="bento-card stat-card" data-accent="blue">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.totalStudents">Total Siswa</span><span class="stat-icon blue"><i class="fa-solid fa-users" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiTotalStudents">-</div>
+                <p class="stat-foot" id="kpiTotalStudentsFoot" data-i18n="kpi.totalStudentsFoot">Siswa terdaftar di mata pelajaran aktif</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="teal">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.totalClasses">Total Kelas</span><span class="stat-icon teal"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiTotalClasses">-</div>
+                <p class="stat-foot" data-i18n="kpi.totalClassesFoot">X, XI, XII (5 kelas per tingkat)</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="violet">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.totalGrades">Tingkat Pendidikan</span><span class="stat-icon violet"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiTotalGrades">3</div>
+                <p class="stat-foot" data-i18n="kpi.totalGradesFoot">Kelas X, XI, dan XII</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="amber">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.avgNr">Rata-rata NR</span><span class="stat-icon amber"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiAvgNr">-</div>
+                <p class="stat-foot" id="kpiAvgNrFoot" data-i18n="kpi.avgNrFoot">Dari nilai yang terisi</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="green">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.maxNr">NR Tertinggi</span><span class="stat-icon green"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiMaxNr">-</div>
+                <p class="stat-foot" id="kpiMaxNrFoot" data-i18n="kpi.maxNrFoot">Nilai tertinggi tercatat</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="rose">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.minNr">NR Terendah</span><span class="stat-icon rose"><i class="fa-solid fa-arrow-trend-down" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiMinNr">-</div>
+                <p class="stat-foot" id="kpiMinNrFoot" data-i18n="kpi.minNrFoot">Nilai terendah tercatat</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="cyan">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.filled">Nilai Terisi</span><span class="stat-icon cyan"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiFilled">-</div>
+                <p class="stat-foot" id="kpiFilledFoot" data-i18n="kpi.filledFoot">Data NR tersedia</p>
+              </div>
+              <div class="bento-card stat-card" data-accent="slate">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.empty">Nilai Kosong</span><span class="stat-icon slate"><i class="fa-solid fa-circle-minus" aria-hidden="true"></i></span></div>
+                <div class="stat-value" id="kpiEmpty">-</div>
+                <p class="stat-foot" id="kpiEmptyFoot" data-i18n="kpi.emptyFoot">Belum diisi</p>
+              </div>
+            </div>
+            <div class="panel-toolbar section-gap">
+              <div>
+                <h3 class="section-title" data-i18n="dashboard.overviewTitle">Ringkasan Akademik</h3>
+                <p class="section-sub" data-i18n="dashboard.overviewSub">Visualisasi berdasarkan data Excel yang dimuat.</p>
+              </div>
+              <div class="toolbar-actions">
+                <label class="inline-filter">
+                  <span data-i18n="dashboard.filterGrade">Tingkat</span>
+                  <select id="dashGradeFilter" class="select select-sm">
+                    <option value="ALL" data-i18n="common.allGrades">Semua Tingkat</option>
+                    <option value="X">Kelas X</option>
+                    <option value="XI">Kelas XI</option>
+                    <option value="XII">Kelas XII</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="bento-grid charts-grid">
+              <div class="bento-card chart-card span-2">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.avgByClass">Rata-rata NR per Kelas</h3>
+                    <p class="card-sub" data-i18n="chart.avgByClassSub">Perbandingan performa antar kelas</p>
+                  </div>
+                  <span class="card-badge"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+                </div>
+                <div class="chart-wrap"><canvas id="chartAvgByClass" aria-label="Grafik rata-rata NR per kelas" role="img"></canvas></div>
+              </div>
+              <div class="bento-card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.distribution">Distribusi Nilai NR</h3>
+                    <p class="card-sub" data-i18n="chart.distributionSub">Sebaran kategori nilai</p>
+                  </div>
+                  <span class="card-badge"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+                </div>
+                <div class="chart-wrap chart-wrap-donut"><canvas id="chartDistribution" aria-label="Grafik distribusi nilai" role="img"></canvas></div>
+              </div>
+              <div class="bento-card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.completeness">Kelengkapan Nilai</h3>
+                    <p class="card-sub" data-i18n="chart.completenessSub">Status pengisian NR</p>
+                  </div>
+                  <span class="card-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                </div>
+                <div class="chart-wrap chart-wrap-donut"><canvas id="chartCompleteness" aria-label="Grafik kelengkapan nilai" role="img"></canvas></div>
+              </div>
+              <div class="bento-card chart-card span-2">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.studentsPerClass">Jumlah Siswa per Kelas</h3>
+                    <p class="card-sub" data-i18n="chart.studentsPerClassSub">Distribusi siswa berdasarkan kelas</p>
+                  </div>
+                  <span class="card-badge"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                </div>
+                <div class="chart-wrap"><canvas id="chartStudentsPerClass" aria-label="Grafik jumlah siswa per kelas" role="img"></canvas></div>
+              </div>
+            </div>
+
+            <div class="section-gap">
+              <div class="panel-toolbar">
+                <div>
+                  <h3 class="section-title" data-i18n="dashboard.quickAccess">Akses Cepat Kelas</h3>
+                  <p class="section-sub" data-i18n="dashboard.quickAccessSub">Buka data nilai kelas secara langsung.</p>
+                </div>
+              </div>
+              <div class="quick-access-grid" id="quickAccessGrid">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </section>
+          <!-- STUDENTS PAGE -->
+          <section class="page hidden" id="page-students">
+            <div class="page-header">
+              <div>
+                <p class="page-eyebrow"><i class="fa-solid fa-users" aria-hidden="true"></i> <span data-i18n="students.eyebrow">Manajemen Data</span></p>
+                <h2 class="page-title" data-i18n="students.title">Data Siswa</h2>
+                <p class="page-subtitle" data-i18n="students.subtitle">Lihat dan cari data siswa berdasarkan kelas dan identitas.</p>
+              </div>
+            </div>
+            <div class="bento-card table-card">
+              <div class="table-toolbar">
+                <div class="table-toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" id="studentSearch" class="input search-input" placeholder="Cari nama atau nomor induk..." data-i18n-placeholder="students.searchPh" aria-label="Cari siswa">
+                  </div>
+                </div>
+                <div class="table-toolbar-right">
+                  <label class="inline-filter">
+                    <span data-i18n="common.grade">Tingkat</span>
+                    <select id="studentGradeFilter" class="select select-sm">
+                      <option value="ALL" data-i18n="common.allGrades">Semua Tingkat</option>
+                      <option value="X">Kelas X</option>
+                      <option value="XI">Kelas XI</option>
+                      <option value="XII">Kelas XII</option>
+                    </select>
+                  </label>
+                  <label class="inline-filter">
+                    <span data-i18n="common.class">Kelas</span>
+                    <select id="studentClassFilter" class="select select-sm">
+                      <option value="ALL" data-i18n="common.allClasses">Semua Kelas</option>
+                    </select>
+                  </label>
+                  <label class="inline-filter">
+                    <span data-i18n="common.sort">Urutkan</span>
+                    <select id="studentSort" class="select select-sm">
+                      <option value="default" data-i18n="sort.default">Urutan Asli</option>
+                      <option value="name-asc" data-i18n="sort.nameAsc">Nama A-Z</option>
+                      <option value="name-desc" data-i18n="sort.nameDesc">Nama Z-A</option>
+                      <option value="id-asc" data-i18n="sort.idAsc">No. Induk</option>
+                      <option value="nr-desc" data-i18n="sort.nrDesc">NR Tertinggi</option>
+                      <option value="nr-asc" data-i18n="sort.nrAsc">NR Terendah</option>
+                    </select>
+                  </label>
+                  <label class="inline-filter">
+                    <span data-i18n="common.perPage">Tampil</span>
+                    <select id="studentPageSize" class="select select-sm">
+                      <option value="10">10</option>
+                      <option value="25" selected>25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="table-meta-bar">
+                <span id="studentTableMeta" class="table-meta">-</span>
+                <button class="btn btn-ghost btn-sm" id="studentResetFilter" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <span data-i18n="common.resetFilter">Reset Filter</span></button>
+              </div>
+              <div class="table-wrap" id="studentTableWrap" tabindex="0" aria-label="Tabel data siswa">
+                <table class="data-table" id="studentTable">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="col-no">No</th>
+                      <th scope="col" data-i18n="table.studentId">No. Induk</th>
+                      <th scope="col" data-i18n="table.name">Nama Siswa</th>
+                      <th class="col-gender" data-i18n="table.gender">L/P</th>
+                      <th scope="col" data-i18n="table.class">Kelas</th>
+                      <th scope="col" class="col-nr" data-i18n="table.nr">NR</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTableBody">
+                    <!-- rows -->
+                  </tbody>
+                </table>
+                <div class="empty-state hidden" id="studentEmpty">
+                  <div class="empty-icon"><i class="fa-solid fa-user-slash" aria-hidden="true"></i></div>
+                  <h4 data-i18n="empty.noStudents">Tidak ada data siswa</h4>
+                  <p data-i18n="empty.tryAdjust">Coba ubah pencarian atau filter yang digunakan.</p>
+                </div>
+              </div>
+              <div class="pagination-bar">
+                <div class="pagination-info" id="studentPaginationInfo">-</div>
+                <div class="pagination-controls" id="studentPagination"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- GRADES PAGE -->
+          <section class="page hidden" id="page-grades">
+            <div class="page-header">
+              <div>
+                <p class="page-eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i> <span data-i18n="grades.eyebrow">Nilai Rapor</span></p>
+                <h2 class="page-title" data-i18n="grades.title">Data Nilai Siswa</h2>
+                <p class="page-subtitle" data-i18n="grades.subtitle">Lihat, cari, filter, dan salin nilai NR per kelas.</p>
+              </div>
+              <div class="page-header-actions">
+                <div class="copy-menu-wrap">
+                  <button class="btn btn-primary" id="copyMenuBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i> <span data-i18n="grades.copyMenu">Salin Nilai NR</span>
+                    <i class="fa-solid fa-chevron-down btn-caret" aria-hidden="true"></i>
+                  </button>
+                  <div class="copy-menu" id="copyMenu" role="menu" aria-label="Menu salin NR">
+                    <button class="copy-menu-item" type="button" role="menuitem" id="copyAllNrBtn">
+                      <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                      <div><span class="cmi-title" data-i18n="copy.allClass">Copy Semua NR Kelas</span><span class="cmi-desc" data-i18n="copy.allClassDesc">Semua siswa di kelas aktif (urutan asli)</span></div>
+                    </button>
+                    <button class="copy-menu-item" type="button" role="menuitem" id="copyFilteredNrBtn">
+                      <i class="fa-solid fa-filter" aria-hidden="true"></i>
+                      <div><span class="cmi-title" data-i18n="copy.filtered">Copy NR Hasil Filter</span><span class="cmi-desc" data-i18n="copy.filteredDesc">Sesuai pencarian & filter aktif</span></div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card class-nav-card">
+              <div class="class-nav-top">
+                <div class="grade-tabs" role="tablist" aria-label="Pilih tingkat" data-i18n-aria="grades.level">
+                  <button class="grade-tab active" role="tab" aria-selected="true" data-grade="X">Kelas X</button>
+                  <button class="grade-tab" role="tab" aria-selected="false" data-grade="XI">Kelas XI</button>
+                  <button class="grade-tab" role="tab" aria-selected="false" data-grade="XII">Kelas XII</button>
+                </div>
+                <div class="class-nav-info">
+                  <span class="class-nav-label" data-i18n="grades.activeClass">Kelas aktif:</span>
+                  <span class="class-nav-value" id="activeClassLabel">X-1</span>
+                </div>
+              </div>
+              <div class="class-pills" id="classPills" aria-label="Pilih kelas" role="tablist" data-i18n-aria="grades.class">
+                <!-- pills -->
+              </div>
+            </div>
+
+            <div class="bento-card table-card">
+              <div class="table-toolbar">
+                <div class="table-toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" id="gradeSearch" class="input search-input" placeholder="Cari nama / no. induk / no..." data-i18n-placeholder="grades.searchPh" aria-label="Cari nilai siswa">
+                    <kbd class="kbd kbd-inside">Ctrl K</kbd>
+                  </div>
+                </div>
+                <div class="table-toolbar-right">
+                  <label class="inline-filter">
+                    <span data-i18n="common.status">Status</span>
+                    <select id="gradeStatusFilter" class="select select-sm">
+                      <option value="ALL" data-i18n="status.all">Semua</option>
+                      <option value="filled" data-i18n="status.filled">Sudah memiliki nilai</option>
+                      <option value="empty" data-i18n="status.empty">Belum memiliki nilai</option>
+                      <option value="zero" data-i18n="status.zero">Nilai 0</option>
+                    </select>
+                  </label>
+                  <label class="inline-filter">
+                    <span data-i18n="common.sort">Urutkan</span>
+                    <select id="gradeSort" class="select select-sm">
+                      <option value="default" data-i18n="sort.default">Urutan Asli</option>
+                      <option value="name-asc" data-i18n="sort.nameAsc">Nama A-Z</option>
+                      <option value="name-desc" data-i18n="sort.nameDesc">Nama Z-A</option>
+                      <option value="id-asc" data-i18n="sort.idAsc">No. Induk</option>
+                      <option value="nr-desc" data-i18n="sort.nrDesc">NR Tertinggi</option>
+                      <option value="nr-asc" data-i18n="sort.nrAsc">NR Terendah</option>
+                    </select>
+                  </label>
+                  <label class="inline-filter">
+                    <span data-i18n="common.perPage">Tampil</span>
+                    <select id="gradePageSize" class="select select-sm">
+                      <option value="10">10</option>
+                      <option value="25" selected>25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="table-toolbar secondary">
+                <div class="range-filter">
+                  <span class="range-label"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-i18n="grades.range">Rentang NR</span></span>
+                  <input type="number" id="nrMin" class="input input-sm range-input" placeholder="Min" min="0" max="100" step="any">
+                  <span class="range-sep">—</span>
+                  <input type="number" id="nrMax" class="input input-sm range-input" placeholder="Max" min="0" max="100" step="any">
+                  <button class="btn btn-ghost btn-sm" id="gradeResetFilter" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <span data-i18n="common.resetFilter">Reset Filter</span></button>
+                </div>
+                <div class="table-meta" id="gradeTableMeta">-</div>
+              </div>
+              <div class="table-wrap" id="gradeTableWrap" tabindex="0" aria-label="Tabel data nilai">
+                <table class="data-table grades-table" id="gradeTable">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="col-no">No</th>
+                      <th scope="col" data-i18n="table.studentId">No. Induk</th>
+                      <th scope="col" data-i18n="table.name">Nama Siswa</th>
+                      <th scope="col" class="col-score" data-i18n="table.s1">S1</th>
+                      <th scope="col" class="col-score" data-i18n="table.s2">S2</th>
+                      <th scope="col" class="col-score" data-i18n="table.s3">S3</th>
+                      <th scope="col" class="col-score" data-i18n="table.s4">S4</th>
+                      <th scope="col" class="col-score" data-i18n="table.naSum">NA Sumatif</th>
+                      <th scope="col" class="col-score" data-i18n="table.sts">STS</th>
+                      <th scope="col" class="col-score" data-i18n="table.asas">ASAS</th>
+                      <th scope="col" class="col-nr" data-i18n="table.nr">NR</th>
+                      <th class="col-status" data-i18n="table.status">Status</th>
+                      <th class="col-action" data-i18n="table.action">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gradeTableBody">
+                    <!-- rows -->
+                  </tbody>
+                </table>
+                <div class="empty-state hidden" id="gradeEmpty">
+                  <div class="empty-icon"><i class="fa-solid fa-file-circle-xmark" aria-hidden="true"></i></div>
+                  <h4 data-i18n="empty.noGrades">Tidak ada data nilai</h4>
+                  <p data-i18n="empty.tryAdjust">Coba ubah pencarian atau filter yang digunakan.</p>
+                </div>
+              </div>
+              <div class="pagination-bar">
+                <div class="pagination-info" id="gradePaginationInfo">-</div>
+                <div class="pagination-controls" id="gradePagination"></div>
+              </div>
+            </div>
+          </section>
+          <!-- STATISTICS PAGE -->
+          <section class="page hidden" id="page-statistics">
+            <div class="page-header">
+              <div>
+                <p class="page-eyebrow"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span data-i18n="stats.eyebrow">Analitik</span></p>
+                <h2 class="page-title" data-i18n="stats.title">Statistik Akademik</h2>
+                <p class="page-subtitle" data-i18n="stats.subtitle">Analisis distribusi dan performa nilai NR per tingkat dan kelas.</p>
+              </div>
+              <div class="page-header-actions">
+                <label class="inline-filter">
+                  <span data-i18n="dashboard.filterGrade">Tingkat</span>
+                  <select id="statsGradeFilter" class="select select-sm">
+                    <option value="ALL" data-i18n="common.allGrades">Semua Tingkat</option>
+                    <option value="X">Kelas X</option>
+                    <option value="XI">Kelas XI</option>
+                    <option value="XII">Kelas XII</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="bento-grid stats-kpi-grid">
+              <div class="bento-card stat-card compact" data-accent="blue">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.totalStudents">Total Siswa</span><span class="stat-icon blue"><i class="fa-solid fa-users"></i></span></div>
+                <div class="stat-value" id="statsTotal">-</div>
+              </div>
+              <div class="bento-card stat-card compact" data-accent="amber">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.avgNr">Rata-rata NR</span><span class="stat-icon amber"><i class="fa-solid fa-chart-simple"></i></span></div>
+                <div class="stat-value" id="statsAvg">-</div>
+              </div>
+              <div class="bento-card stat-card compact" data-accent="green">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.maxNr">NR Tertinggi</span><span class="stat-icon green"><i class="fa-solid fa-arrow-trend-up"></i></span></div>
+                <div class="stat-value" id="statsMax">-</div>
+              </div>
+              <div class="bento-card stat-card compact" data-accent="rose">
+                <div class="stat-top"><span class="stat-label" data-i18n="kpi.minNr">NR Terendah</span><span class="stat-icon rose"><i class="fa-solid fa-arrow-trend-down"></i></span></div>
+                <div class="stat-value" id="statsMin">-</div>
+              </div>
+            </div>
+
+            <div class="bento-grid charts-grid">
+              <div class="bento-card chart-card span-2">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.avgByClass">Rata-rata NR per Kelas</h3>
+                    <p class="card-sub" data-i18n="chart.avgByClassSub">Perbandingan performa antar kelas</p>
+                  </div>
+                </div>
+                <div class="chart-wrap"><canvas id="chartStatsAvg"></canvas></div>
+              </div>
+              <div class="bento-card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.distribution">Distribusi Nilai NR</h3>
+                    <p class="card-sub" data-i18n="chart.distributionSub">Sebaran kategori nilai</p>
+                  </div>
+                </div>
+                <div class="chart-wrap chart-wrap-donut"><canvas id="chartStatsDist"></canvas></div>
+              </div>
+              <div class="bento-card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.completeness">Kelengkapan Nilai</h3>
+                    <p class="card-sub" data-i18n="chart.completenessSub">Status pengisian NR</p>
+                  </div>
+                </div>
+                <div class="chart-wrap chart-wrap-donut"><canvas id="chartStatsComplete"></canvas></div>
+              </div>
+              <div class="bento-card chart-card span-2">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="chart.categoryByClass">Kategori Nilai per Kelas</h3>
+                    <p class="card-sub" data-i18n="chart.categoryByClassSub">Jumlah siswa per kategori NR</p>
+                  </div>
+                </div>
+                <div class="chart-wrap"><canvas id="chartStatsCategory"></canvas></div>
+              </div>
+            </div>
+
+            <div class="bento-card table-card section-gap">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" data-i18n="stats.classSummary">Ringkasan Per Kelas</h3>
+                  <p class="card-sub" data-i18n="stats.classSummarySub">Detail statistik untuk setiap kelas.</p>
+                </div>
+              </div>
+              <div class="table-wrap" tabindex="0">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="table.class">Kelas</th>
+                      <th data-i18n="stats.students">Siswa</th>
+                      <th data-i18n="stats.filled">Terisi</th>
+                      <th data-i18n="stats.empty">Kosong</th>
+                      <th data-i18n="kpi.avgNr">Rata-rata NR</th>
+                      <th data-i18n="kpi.maxNr">Tertinggi</th>
+                      <th data-i18n="kpi.minNr">Terendah</th>
+                      <th data-i18n="stats.completeness">Kelengkapan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="statsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SETTINGS PAGE -->
+          <section class="page hidden" id="page-settings">
+            <div class="page-header">
+              <div>
+                <p class="page-eyebrow"><i class="fa-solid fa-gear" aria-hidden="true"></i> <span data-i18n="settings.eyebrow">Preferensi</span></p>
+                <h2 class="page-title" data-i18n="settings.title">Pengaturan</h2>
+                <p class="page-subtitle" data-i18n="settings.subtitle">Kelola preferensi tampilan dan lihat informasi sistem.</p>
+              </div>
+            </div>
+
+            <div class="settings-grid">
+              <div class="bento-card settings-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="settings.appearance">Tampilan</h3>
+                    <p class="card-sub" data-i18n="settings.appearanceSub">Sesuaikan tema dan bahasa.</p>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-label" data-i18n="settings.theme">Tema</span>
+                    <span class="setting-desc" data-i18n="settings.themeDesc">Pilih mode terang atau gelap.</span>
+                  </div>
+                  <div class="segmented" id="themeSegmented">
+                    <button class="segmented-btn" data-theme-value="light" type="button"><i class="fa-solid fa-sun" aria-hidden="true"></i> <span data-i18n="settings.light">Terang</span></button>
+                    <button class="segmented-btn" data-theme-value="dark" type="button"><i class="fa-solid fa-moon" aria-hidden="true"></i> <span data-i18n="settings.dark">Gelap</span></button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-label" data-i18n="settings.language">Bahasa</span>
+                    <span class="setting-desc" data-i18n="settings.languageDesc">Pilih bahasa antarmuka.</span>
+                  </div>
+                  <div class="segmented" id="langSegmented">
+                    <button class="segmented-btn" data-lang-value="id" type="button">Indonesia</button>
+                    <button class="segmented-btn" data-lang-value="en" type="button">English</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-card settings-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="settings.account">Akun & Sesi</h3>
+                    <p class="card-sub" data-i18n="settings.accountSub">Informasi akses yang sedang aktif.</p>
+                  </div>
+                </div>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-key" data-i18n="settings.user">Pengguna</span><span class="info-val" id="settingsUser">-</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.subject">Mata Pelajaran</span><span class="info-val" id="settingsSubject">-</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.academicYear">Tahun Ajaran</span><span class="info-val">2026/2027</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.loginTime">Waktu Masuk</span><span class="info-val" id="settingsLoginTime">-</span></div>
+                </div>
+                <div class="setting-row actions">
+                  <button class="btn btn-danger-soft" id="logoutBtnSettings" type="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> <span data-i18n="nav.logout">Keluar</span></button>
+                </div>
+              </div>
+
+              <div class="bento-card settings-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="settings.dataSource">Sumber Data</h3>
+                    <p class="card-sub" data-i18n="settings.dataSourceSub">Status pemuatan file Excel.</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="reloadDataBtn" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> <span data-i18n="settings.reload">Muat Ulang Data</span></button>
+                </div>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-key" data-i18n="settings.file">File</span><span class="info-val mono" id="settingsFile">-</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.loadStatus">Status</span><span class="info-val" id="settingsLoadStatus">-</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.worksheets">Worksheet</span><span class="info-val mono" id="settingsWorksheets">-</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.classes">Kelas Terbaca</span><span class="info-val mono" id="settingsClasses">-</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.students">Siswa Terbaca</span><span class="info-val mono" id="settingsStudents">-</span></div>
+                </div>
+              </div>
+
+              <div class="bento-card settings-card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title" data-i18n="settings.about">Tentang Aplikasi</h3>
+                    <p class="card-sub" data-i18n="settings.aboutSub">Informasi sistem dashboard.</p>
+                  </div>
+                </div>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-key" data-i18n="settings.appName">Nama Aplikasi</span><span class="info-val">SMA YADIKA 5 Academic Dashboard</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.version">Versi</span><span class="info-val">1.0.0</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.school">Sekolah</span><span class="info-val">SMA YADIKA 5</span></div>
+                  <div class="info-row"><span class="info-key" data-i18n="settings.scope">Cakupan</span><span class="info-val">Kelas X–XII (15 Kelas)</span></div>
+                </div>
+                <p class="settings-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span data-i18n="settings.note">Aplikasi ini bersifat read-only. Data nilai bersumber langsung dari file Excel dan tidak dapat diubah melalui dashboard.</span></p>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="app-footer">
+          <p>&copy; 2026 SMA YADIKA 5 &middot; Academic Grade Management System</p>
+          <p class="footer-right"><span id="footerSubject">-</span> · <span data-i18n="footer.readonly">Read-only dashboard</span></p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- STUDENT DETAIL DRAWER -->
+    <div class="drawer-overlay" id="detailDrawerOverlay" aria-hidden="true">
+      <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <div class="drawer-head">
+          <div>
+            <p class="drawer-eyebrow" data-i18n="detail.eyebrow">Detail Siswa</p>
+            <h3 class="drawer-title" id="drawerTitle">-</h3>
+          </div>
+          <button class="icon-btn" id="drawerClose" type="button" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+          <!-- filled by JS -->
+        </div>
+        <div class="drawer-foot">
+          <button class="btn btn-primary" id="drawerCopyNr" type="button"><i class="fa-solid fa-copy" aria-hidden="true"></i> <span data-i18n="detail.copyNr">Salin Nilai NR</span></button>
+          <button class="btn btn-secondary" id="drawerCloseBtn" type="button" data-i18n="common.close">Tutup</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- GLOBAL SEARCH MODAL -->
+    <div class="modal-overlay" id="searchModalOverlay" aria-hidden="true">
+      <div class="modal search-modal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+        <div class="search-modal-head">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="text" id="globalSearchInput" class="search-modal-input" placeholder="Cari nama siswa atau nomor induk..." data-i18n-placeholder="search.placeholder" aria-label="Pencarian global">
+          <kbd class="kbd">Esc</kbd>
+        </div>
+        <div class="search-modal-body" id="globalSearchResults">
+          <p class="search-hint" data-i18n="search.hint">Ketik untuk mencari siswa di semua kelas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERIC CONFIRM MODAL -->
+    <div class="modal-overlay" id="confirmModalOverlay" aria-hidden="true">
+      <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-head">
+          <h3 class="modal-title" id="confirmModalTitle">Konfirmasi</h3>
+          <button class="icon-btn" id="confirmModalClose" type="button" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="modal-body" id="confirmModalBody"></div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" id="confirmModalCancel" type="button" data-i18n="common.cancel">Batal</button>
+          <button class="btn btn-primary" id="confirmModalOk" type="button" data-i18n="common.confirm">Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true" role="status"></div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay hidden" id="loadingOverlay" aria-hidden="true">
+      <div class="loading-card">
+        <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i></div>
+        <p class="loading-text" id="loadingText">Memuat data...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
